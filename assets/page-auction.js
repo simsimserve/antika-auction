@@ -112,7 +112,7 @@
       </div>`).join('')
       : `<div class="empty" style="padding:24px">لسه مفيش مزايدات. كن أول واحد يزايد.</div>`;
 
-    const pageUrl = location.origin + location.pathname + '?id=' + a.id;
+    const pageUrl = new URL('p/' + encodeURIComponent(a.id) + '.html', location.href).href;
     const priceLine = a.highest_bid != null
       ? 'أعلى سعر ' + A.fmtMoney(a.highest_bid, a.currency) + (a.highest_bidder_name ? ' من ' + a.highest_bidder_name : '')
       : 'سعر الافتتاح ' + A.fmtMoney(a.start_price, a.currency);
