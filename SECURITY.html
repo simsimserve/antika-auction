@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.paypal.com https://www.sandbox.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.paypal.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأمان والخصوصية — أنتيكا</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container section">
+  <h1 style="font-size:34px">الأمان والخصوصية</h1>
+  <p class="muted" style="max-width:70ch">الموقع مبني على قاعدة بيانات Postgres مع سياسات وصول على مستوى الصف (Row Level Security)، وكل عملية حساسة بتمر من دوال محمية على السيرفر.</p>
+  <div class="grid" style="margin-top:26px">
+    <div class="panel"><h3>مين يقدر يقرأ إيه</h3>
+      <p class="muted small">المزادات والصور والمزايدات معلومات عامة. الإيميل والموبايل ونوع الحساب والإشعارات وطلبات الدفع: صاحب الحساب بس. أي زائر غير مسجل بياخد «ممنوع» من قاعدة البيانات نفسها، مش من الواجهة.</p></div>
+    <div class="panel"><h3>مين يقدر يعدّل إيه</h3>
+      <p class="muted small">مفيش أي صلاحية كتابة مباشرة على جداول المزادات أو المزايدات. المزايدة والنشر وقفل المزاد بيمرّوا من دوال على السيرفر بتتحقق من الوقت والسعر والأقل زيادة ومنع صاحب المزاد يزايد على قطعه.</p></div>
+    <div class="panel"><h3>الصور والملفات</h3>
+      <p class="muted small">الصور بتترفع على مساحة تخزين مخصصة، بأنواع محددة (JPG/PNG/WEBP) وحد أقصى 5 ميجا للصورة، وكل مستخدم بيكتب في مجلده هو بس.</p></div>
+    <div class="panel"><h3>الاتصال</h3>
+      <p class="muted small">الموقع بيشتغل على HTTPS بس، مع رؤوس حماية (CSP، منع التأطير، منع تخمين النوع) وسياسة مراجع صارمة.</p></div>
+    <div class="panel"><h3>الدفع</h3>
+      <p class="muted small">PayPal هي الوسيلة الأساسية وهي <b>قيد التفعيل</b>. مفيش أي بيانات كروت بتتخزن على الموقع، ومفيش أي مبلغ بيتحصّل لحد ما التفعيل يتم.</p></div>
+    <div class="panel"><h3>بياناتك</h3>
+      <p class="muted small">باسورد الحساب متخزن مشفّر عند مزوّد المصادقة، ومش بنقدر نشوفه. تقدر تعدّل اسمك ورقمك من صفحة حسابك.</p></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<div id="toasts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/config.js?v=7"></script>
+<script src="assets/app.js?v=20"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>window.Antika.renderChrome());</script>
+</body>
+</html>

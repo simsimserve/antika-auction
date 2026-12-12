@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.paypal.com https://www.sandbox.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.paypal.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي والدفع — أنتيكا</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container section">
+  <h1 style="font-size:34px;margin-bottom:6px">حسابي</h1>
+  <p class="muted" style="margin-bottom:26px">بياناتك، نوع الحساب، وطرق الدفع.</p>
+
+  <div class="acc-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start">
+    <div class="panel">
+      <h3 style="margin-bottom:14px">البيانات</h3>
+      <div class="field"><label>الاسم</label><input class="input" id="p_name" maxlength="60"></div>
+      <div class="field"><label>الموبايل</label><input class="input" id="p_phone" maxlength="20" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>الإيميل</label><input class="input" id="p_email" disabled></div>
+      <div class="field"><label>نوع الحساب</label><input class="input" id="p_role" disabled></div>
+      <button class="btn btn-gold" id="saveProfile">حفظ التعديلات</button>
+      <div id="profileMsg" style="margin-top:10px"></div>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <h3 style="margin-bottom:6px">تبديل نوع الحساب</h3>
+        <p class="muted small">من بائع لمشتري أو العكس. الرسوم <b>5 دولار</b> في كل مرة، والتحويل بيتطبق بعد تأكيد الدفع.</p>
+        <div class="notice warn" style="margin:12px 0"><span>⏳</span><div>الدفع عبر PayPal <b>قيد التفعيل</b>. الطلب بيتسجل، ومفيش أي مبلغ بيتحصّل دلوقتي.</div></div>
+        <button class="btn btn-dark" id="btnSwitch">اطلب تبديل الحساب (5 $)</button>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:6px">تأمين المشتري</h3>
+        <p class="muted small">مبلغ تأمين من 10 لـ 100 دولار بيتحدد قبل أول مزايدة، وبيرجع بعد إتمام الشراء.</p>
+        <div class="field" style="margin-top:12px">
+          <label>قيمة التأمين: <b id="insVal">25 $</b></label>
+          <input type="range" id="insRange" min="10" max="100" step="5" value="25" style="width:100%">
+        </div>
+        <button class="btn btn-dark" id="btnInsurance">سجّل التأمين</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="payments" style="margin-top:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div>
+        <h3 style="margin-bottom:4px">طرق الدفع</h3>
+        <p class="muted small" style="margin:0">PayPal هي وسيلة الدفع الأساسية للموقع.</p>
+      </div>
+      <span class="status pending_activation">قيد التفعيل</span>
+    </div>
+    <div class="pay-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+      <div class="row-card" style="grid-template-columns:56px 1fr">
+        <div class="brand-mark" style="width:56px;height:56px;font-size:15px;font-family:var(--font)">PayPal</div>
+        <div>
+          <div style="font-weight:800">PayPal Checkout</div>
+          <div class="small muted">الدفع الآمن من حسابك على PayPal. التحقق من الطلب بيحصل على السيرفر، ومفيش أي بيانات دفع بتتخزن عندنا.</div>
+        </div>
+      </div>
+      <div class="notice info" style="align-self:start">
+        <span>🔒</span>
+        <div>التحصيل الحقيقي مقفول بمفتاح واحد على السيرفر. لحد ما يتفعّل، أي طلب دفع بيتسجل بحالة «قيد التفعيل» ومفيش فلوس بتتحوّل.</div>
+      </div>
+    </div>
+    <h4 style="margin:22px 0 10px;font-family:var(--font-display)">طلبات الدفع بتاعتك</h4>
+    <div class="stack" id="intents"><div class="loading">…</div></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<div id="toasts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/config.js?v=7"></script>
+<script src="assets/app.js?v=20"></script>
+<script src="assets/page-account.js?v=7"></script>
+</body>
+</html>

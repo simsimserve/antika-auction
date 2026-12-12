@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.paypal.com https://www.sandbox.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.paypal.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم — أنتيكا</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
+  .seller-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}
+  .seller-stats > div{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;text-align:center}
+  .seller-stats b{display:block;font-size:22px;font-weight:800;color:#1a140c;line-height:1.2}
+  .seller-stats span{font-size:12.5px;color:#8a7b5e}
+  .pill-mini{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(201,162,39,.14);color:#7d6112}
+  .row-actions{display:flex;gap:8px}
+  @media (max-width:900px){
+    .seller-stats{grid-template-columns:1fr 1fr}
+    .row-actions{width:100%}
+    .row-actions .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container section">
+  <div class="section-head">
+    <div>
+      <h1 style="font-size:34px">لوحة التحكم</h1>
+      <p class="muted" id="whoami">—</p>
+    </div>
+    <div id="roleBadge"></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-tab="mine">مزاداتي</button>
+    <button class="tab" data-tab="new">مزاد جديد</button>
+    <button class="tab" data-tab="bids">مزايداتي</button>
+    <button class="tab" data-tab="won">اللي كسبته</button>
+    <button class="tab" data-tab="notifs">الإشعارات</button>
+  </div>
+
+  <section id="tab-mine" class="tabpane">
+    <div class="stack" id="mineList"><div class="loading">…</div></div>
+  </section>
+
+  <section id="tab-new" class="tabpane" style="display:none">
+    <div class="panel" style="max-width:760px">
+      <h2 style="margin-bottom:6px">قطعة جديدة للمزاد</h2>
+      <p class="muted small" style="margin-bottom:18px">كل حاجة بتتراجع على السيرفر قبل النشر: العنوان، الوصف، السعر، ومدة المزاد.</p>
+      <form id="newForm">
+        <div class="field"><label>عنوان القطعة</label><input class="input" id="f_title" required minlength="3" maxlength="120" placeholder="مثال: ساعة جيب نحاسية من الثلاثينيات"></div>
+        <div class="field"><label>الوصف</label><textarea class="textarea" id="f_desc" required minlength="10" maxlength="5000" placeholder="اكتب حالة القطعة، تاريخها، وأي عيوب بصراحة."></textarea></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="field"><label>القسم</label>
+            <select class="select" id="f_cat">
+              <option>ساعات</option><option>فضة</option><option>سجاد</option>
+              <option>لوحات</option><option>أثاث</option><option>عملات</option><option>أخرى</option>
+            </select>
+          </div>
+          <div class="field"><label>الحالة</label>
+            <select class="select" id="f_cond">
+              <option>ممتاز</option><option>جيد جدًا</option><option>جيد</option><option>مقبول</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>العصر / الحقبة (اختياري)</label><input class="input" id="f_era" maxlength="60" placeholder="مثال: أوائل القرن العشرين"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+          <div class="field"><label>العملة</label>
+            <select class="select" id="f_cur"><option value="EGP">جنيه مصري</option><option value="USD">دولار</option></select>
+          </div>
+          <div class="field"><label>سعر الافتتاح</label><input class="input" type="number" id="f_start" min="1" step="1" value="100" required></div>
+          <div class="field"><label>أقل زيادة</label><input class="input" type="number" id="f_inc" min="1" step="1" value="10" required></div>
+        </div>
+        <div class="field"><label>مدة المزاد</label>
+          <select class="select" id="f_dur">
+            <option value="24">24 ساعة</option>
+            <option value="48">48 ساعة</option>
+            <option value="72">3 أيام</option>
+            <option value="168">أسبوع</option>
+            <option value="336">أسبوعين</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>صور القطعة (1 – 6 صور، JPG/PNG/WEBP، أقصى 5 ميجا للصورة)</label>
+          <input class="input" type="file" id="f_images" accept="image/jpeg,image/png,image/webp" multiple>
+          <span class="hint">الصور بتترفع على مساحة تخزين محمية، والأنواع والأحجام بتتحقق على السيرفر كمان.</span>
+        </div>
+        <div id="preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+        <button class="btn btn-gold" type="submit" id="f_submit">نشر المزاد</button>
+        <div id="newMsg" style="margin-top:12px"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-bids" class="tabpane" style="display:none">
+    <div class="stack" id="bidsList"><div class="loading">…</div></div>
+  </section>
+
+  <section id="tab-won" class="tabpane" style="display:none">
+    <div class="stack" id="wonList"><div class="loading">…</div></div>
+  </section>
+
+  <section id="tab-notifs" class="tabpane" style="display:none">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+      <button class="btn btn-outline btn-sm" id="markRead">تحديد الكل كمقروء</button>
+    </div>
+    <div class="stack" id="notifList"><div class="loading">…</div></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<div id="toasts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/config.js?v=8"></script>
+<script src="assets/app.js?v=21"></script>
+<script src="assets/page-dashboard.js?v=9"></script>
+</body>
+</html>

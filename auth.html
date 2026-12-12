@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.paypal.com https://www.sandbox.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.paypal.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول / حساب جديد — أنتيكا</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="auth-wrap">
+  <aside class="auth-side">
+    <span class="kicker" style="border:1px solid var(--line);padding:6px 14px;border-radius:999px;color:var(--gold-2);font-size:13px">أنتيكا</span>
+    <h1 style="color:#fff;margin:22px 0 14px">انضم للمزاد<br><em style="color:var(--gold-2);font-style:normal">بائع</em> أو <em style="color:var(--gold-2);font-style:normal">مشتري</em></h1>
+    <p style="color:#cfc3ae;max-width:38ch">حساب واحد بيفتح لك المزادات. البائع يرفع قطعه ويدير مزاده من لوحة تحكم، والمشتري يزايد ويتابع اللي كسبه.</p>
+    <div style="margin-top:34px;display:flex;flex-direction:column;gap:14px">
+      <div class="kv" style="border-color:rgba(200,162,74,.2)"><span style="color:#b8ab93">تأمين المشتري</span><b style="color:var(--gold-2)">10 – 100 $ (قيد التفعيل)</b></div>
+      <div class="kv" style="border-color:rgba(200,162,74,.2)"><span style="color:#b8ab93">تبديل نوع الحساب</span><b style="color:var(--gold-2)">5 $ (قيد التفعيل)</b></div>
+      <div class="kv" style="border-color:rgba(200,162,74,.2)"><span style="color:#b8ab93">الدفع</span><b style="color:var(--gold-2)">PayPal (قيد التفعيل)</b></div>
+    </div>
+  </aside>
+
+  <section class="auth-form">
+    <div class="auth-box">
+      <div class="seg" id="seg">
+        <button data-mode="login" class="on">دخول</button>
+        <button data-mode="register">حساب جديد</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <h2 style="margin-bottom:6px">أهلاً بيك تاني</h2>
+        <p class="muted small" style="margin-bottom:14px">ادخل بإيميلك وباسوردك.</p>
+        <div class="field"><label>الإيميل</label><input class="input" type="email" id="li_email" required autocomplete="email" placeholder="name@example.com"></div>
+        <div class="field"><label>الباسورد</label><input class="input" type="password" id="li_pass" required autocomplete="current-password" placeholder="••••••••"></div>
+        <button class="btn btn-gold btn-block" type="submit" id="li_btn">دخول</button>
+        <div id="li_msg"></div>
+      </form>
+
+      <form id="registerForm" class="stack" style="display:none">
+        <h2 style="margin-bottom:6px">اعمل حساب</h2>
+        <p class="muted small" style="margin-bottom:14px">اختار نوع الحساب — ده بيحدد اللي تقدر تعمله.</p>
+        <div class="role-pick" id="rolePick">
+          <div class="role on" data-role="buyer"><b>مشتري</b><span>يزايد ويكسب القطع</span></div>
+          <div class="role" data-role="seller"><b>بائع</b><span>يعرض قطع ويدير مزادات</span></div>
+        </div>
+        <div class="field"><label>الاسم الكامل</label><input class="input" id="rg_name" required minlength="2" maxlength="60" placeholder="مثال: أحمد محمود"></div>
+        <div class="field"><label>الإيميل</label><input class="input" type="email" id="rg_email" required autocomplete="email" placeholder="name@example.com"></div>
+        <div class="field"><label>الباسورد</label><input class="input" type="password" id="rg_pass" required minlength="6" autocomplete="new-password" placeholder="6 حروف على الأقل"></div>
+        <div class="field"><label>الموبايل (اختياري)</label><input class="input" id="rg_phone" placeholder="01xxxxxxxxx" maxlength="20"></div>
+        <div class="notice warn small" id="buyerNote">
+          <span>ℹ️</span>
+          <div>تأمين المشتري من 10 لـ 100 دولار بيتفعّل قبل أول مزايدة حقيقية. <b>دلوقتي قيد التفعيل — مش هتدفع أي حاجة عند التسجيل.</b></div>
+        </div>
+        <button class="btn btn-gold btn-block" type="submit" id="rg_btn">إنشاء الحساب</button>
+        <div id="rg_msg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<div id="toasts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/config.js?v=7"></script>
+<script src="assets/app.js?v=20"></script>
+<script src="assets/page-auth.js?v=7"></script>
+</body>
+</html>
