@@ -218,6 +218,12 @@
   function track(kind, extra) {
     try {
       if (navigator.doNotTrack === '1') return;
+      try {
+        if (new URLSearchParams(location.search).get('int') === '1') {
+          localStorage.setItem('antika_int', '1');
+          return;
+        }
+      } catch (e) {}
       let sid = null;
       try { sid = localStorage.getItem('antika_sid'); } catch (e) {}
       if (!sid) {
