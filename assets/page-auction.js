@@ -202,6 +202,7 @@
           </div>
           ${a.highest_bidder_name ? `<div class="bidder-line"><span class="avatar">${A.initials(a.highest_bidder_name)}</span>
             <span><b>${A.esc(a.highest_bidder_name)}</b> هو صاحب أعلى سعر</span></div>` : ''}
+          ${a.reserve_price ? `<div style="margin-top:10px;background:rgba(201,162,39,.10);border:1px solid var(--hair);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.75;color:#5b4a2a">أقل سعر مقبول للبيع ${A.fmtMoney(a.reserve_price, a.currency)} — البائع غير ملزم بقبول أي مزايدة أقل من كده.</div>` : ''}
           <div class="kv" style="margin-top:12px"><span>عدد المزايدات</span><b>${bids.length}</b></div>
           <div class="kv"><span>الوقت الباقي</span><b id="clock" class="${t.urgent ? 'countdown urgent' : 'countdown'}">${t.over ? 'انتهى' : t.text}</b></div>
           <div style="margin-top:16px">${actionBlock}</div>
