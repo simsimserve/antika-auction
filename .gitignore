@@ -1,0 +1,4 @@
+# local QA/test scripts — never publish
+test/
+__pycache__/
+*.pyc
