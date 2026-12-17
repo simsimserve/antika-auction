@@ -3,7 +3,8 @@
 التاريخ: 8 ديسمبر 2026 · النطاق: الموقع https://simsimserve.github.io/antika-auction/ وقاعدة البيانات (Supabase project `mwibowhglunvyduuwtnb`).
 
 ## المعمارية
-- واجهة ثابتة (HTML/CSS/JS) على GitHub Pages — HTTPS إجباري، ورؤوس الحماية (CSP وغيرها) متحطة كـ `<meta http-equiv>` جوه كل صفحة.
+- واجهة ثابتة (HTML/CSS/JS) على GitHub Pages — HTTPS إجباري، وCSP متحطة كـ `<meta http-equiv>` جوه كل صفحة.
+- **اللي مش متاح على GitHub Pages:** رؤوس HTTP زي `X-Frame-Options` و`HSTS` و`nosniff` و`Referrer-Policy` و`Permissions-Policy`. دي محتاجة استضافة بتتحكم في الرؤوس (مثلاً Cloudflare Pages مع نطاق خاص) — لحد ساعتها الصفحات قابلة للتأطير في موقع تاني.
 - قاعدة بيانات Postgres + Auth + Storage على Supabase.
 - **مفيش أي صلاحية كتابة مباشرة من المتصفح** على الجداول. كل عملية حساسة بتمر من دوال `SECURITY DEFINER` على السيرفر:
   `create_auction`, `place_bid`, `close_auction`, `create_payment_intent`, `mark_notifications_read`.
@@ -34,7 +35,7 @@
 | A04 | Insecure Design | مزايدة أقل من الحد (`BID_TOO_LOW`) | ✅ 400 `BID_TOO_LOW:82.00` |
 | A04 | Insecure Design | مزايدة بعد انتهاء الوقت / على مزاد مقفول | ✅ `AUCTION_ENDED` / `AUCTION_CLOSED` (فحص `now()` و`status` داخل قفل الصف `FOR UPDATE`) |
 | A04 | Race condition | مزايدتان متزامنتان | ✅ `SELECT ... FOR UPDATE` بيمنع تجاوز الحد |
-| A05 | Security Misconfiguration | رؤوس HTTP | ✅ CSP، HSTS، `X-Frame-Options: DENY`، `nosniff`، Referrer-Policy، Permissions-Policy |
+| A05 | Security Misconfiguration | رؤوس HTTP | ⚠️ CSP موجودة كـ meta جوه الصفحات. `X-Frame-Options` و`HSTS` و`nosniff` و`Referrer-Policy` و`Permissions-Policy` **مش متاحين على GitHub Pages** — ثغرة معروفة، وحلها استضافة برؤوس مخصصة |
 | A05 | Security Misconfiguration | وصول مباشر لجداول عبر REST بلا توكن | ✅ ممنوع (anon key وحده مش كفاية) |
 | A07 | Auth Failures | محاولة استدعاء `notify-winner` بجلسة مستخدم تاني | ✅ 403 `not_owner` |
 | A07 | Auth Failures | استدعاء الدالة بدون JWT | ✅ 401 (بوابة Supabase بترفض `verify_jwt`) |
