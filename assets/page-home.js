@@ -37,7 +37,7 @@
   }
 
   function shareItem(a) {
-    var url = new URL('p/' + encodeURIComponent(a.id) + '.html', location.href).href;
+    var url = new URL('auction.html?id=' + encodeURIComponent(a.id), location.href).href;
     var price = a.highest_bid != null
       ? 'أعلى سعر ' + A.fmtMoney(a.highest_bid, a.currency)
       : 'سعر الافتتاح ' + A.fmtMoney(a.start_price, a.currency);
