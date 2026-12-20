@@ -83,6 +83,8 @@
       return;
     }
     all = data || [];
+    // العرض العام بيوري المزادات الشغالة بس
+    all = all.filter(function (a) { return a.status === 'live' && !A.timeLeft(a.ends_at).over; });
 
     const ids = all.map(a => a.id);
     if (ids.length) {
