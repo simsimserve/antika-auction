@@ -18,7 +18,9 @@
   }
 
   async function load() {
-    const { data: a, error } = await SB.from('auctions').select('*').eq('id', id).maybeSingle();
+    const baseCols = 'id,title,description,category,era,condition,currency,start_price,min_increment,images,status,starts_at,ends_at,highest_bid,highest_bidder_name,winner_name,seller_name';
+    const cols = me ? baseCols + ',seller_id,winner_id' : baseCols;
+    const { data: a, error } = await SB.from('auctions').select(cols).eq('id', id).maybeSingle();
     if (error || !a) {
       el('#detail').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>المزاد مش موجود</h3><p>يمكن اتحذف أو الرابط غلط.</p><a class="btn btn-gold" href="index.html">رجوع للمزادات</a></div>`;
       return;
