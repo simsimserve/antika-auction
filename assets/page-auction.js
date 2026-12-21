@@ -7,7 +7,7 @@
 
   async function boot() {
     await A.renderChrome();
-    if (!id) { el('#detail').innerHTML = `<div class="empty">رابط المزاد غير صحيح.</div>`; return; }
+    if (!id) { location.replace('index.html'); return; }
     const { data: s } = await SB.auth.getSession();
     me = s && s.session ? s.session.user : null;
     if (me) myProfile = await A.getProfile();
