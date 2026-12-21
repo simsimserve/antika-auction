@@ -57,7 +57,7 @@
       const pass = document.getElementById('rg_pass').value;
       const phone = document.getElementById('rg_phone').value.trim();
       if (name.length < 2) return msg(document.getElementById('rg_msg'), 'اكتب اسمك الكامل.');
-      if (pass.length < 6) return msg(document.getElementById('rg_msg'), 'الباسورد 6 حروف على الأقل.');
+      if (pass.length < 10) return msg(document.getElementById('rg_msg'), 'الباسورد 10 حروف على الأقل.');
 
       btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
       const { data, error } = await SB.auth.signUp({
