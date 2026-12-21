@@ -15,6 +15,7 @@
     await load();
     subscribe();
     setInterval(tick, 1000);
+    setInterval(() => { if (!document.hidden) load(); }, 15000);
   }
 
   async function load() {
