@@ -420,8 +420,8 @@
   document.body.appendChild(btn); document.body.appendChild(panel);
   var fabStyle=document.createElement('style');
   fabStyle.textContent='#supportBtn{font-family:Tajawal,sans-serif;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}'
-    + '@media(max-width:900px){#supportBtn{bottom:12px!important;left:12px!important;width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;font-size:0!important;opacity:.88}'
-    + '@media(max-width:900px){#supportBtn::after{content:"؟";font-size:18px;font-weight:800;line-height:1}'
+    + '@media(max-width:900px){#supportBtn{bottom:16px!important;left:16px!important;width:56px!important;height:56px!important;padding:0!important;border-radius:50%!important;font-size:0!important;opacity:.95}'
+    + '@media(max-width:900px){#supportBtn::after{content:"؟";font-size:26px;font-weight:800;line-height:1}'
     + '@media(max-width:900px){main{padding-bottom:56px}}';
   document.head.appendChild(fabStyle);
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
